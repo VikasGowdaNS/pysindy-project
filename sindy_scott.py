@@ -1,3 +1,5 @@
+# sindy_custom_system.py
+
 import pandas as pd
 import pysindy as ps
 import matplotlib.pyplot as plt
@@ -8,8 +10,8 @@ from sklearn.metrics import mean_squared_error
 # -------------------------
 # Step 1: Load the CSV data
 # -------------------------
-# Use sprottC_data.csv instead of custom_system_data.csv
-data = pd.read_csv('sprottC_data.csv')
+# Your CSV should have columns: time, x, y, z
+data = pd.read_csv('custom_system_data.csv')  # <-- replace with your actual file
 
 # Extract time and state variables
 t = data['time'].values
@@ -19,15 +21,16 @@ dt = t[1] - t[0]
 # -------------------------
 # Step 2: Define SINDy model
 # -------------------------
+# Using polynomial features up to degree 3 since dynamics are quadratic
 model = ps.SINDy(
     feature_library=ps.PolynomialLibrary(degree=3),
-    optimizer=ps.STLSQ(threshold=0.2)   # use STLSQ with threshold 0.1
+    optimizer=ps.STLSQ(threshold=0.3)
 )
 
 # -------------------------
 # Step 3: Fit model
 # -------------------------
-model.fit(X, t=dt)
+model.fit(X, t=t)
 
 # -------------------------
 # Step 4: Print discovered equations
@@ -76,7 +79,7 @@ ax.plot(X_sim[:, 0], X_sim[:, 1], X_sim[:, 2], label="SINDy simulation", color="
 ax.set_xlabel("x")
 ax.set_ylabel("y")
 ax.set_zlabel("z")
-ax.set_title("Sprott C System: True vs SINDy Simulation")
+ax.set_title("Custom System: True vs SINDy Simulation")
 ax.legend()
 
 plt.show()

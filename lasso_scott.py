@@ -7,6 +7,7 @@ from mpl_toolkits.mplot3d import Axes3D
 import numpy as np
 from sklearn.metrics import mean_squared_error
 from sklearn.preprocessing import StandardScaler
+from pysindy.optimizers import Lasso
 
 # -------------------------
 # Step 1: Load the CSV data
@@ -28,10 +29,8 @@ X_scaled = scaler.fit_transform(X)
 # Step 3: Define SINDy model with Lasso optimizer
 # -------------------------
 model = ps.SINDy(
-    feature_library=ps.PolynomialLibrary(degree=2),  # quadratic terms
-    optimizer=ps.SINDyOptimizer(
-        optimizer="lasso", alpha=0.001                # smaller alpha = less regularization
-    ),
+    feature_library=ps.PolynomialLibrary(degree=3),  # quadratic terms
+    optimizer=Lasso(alpha=0.001, fit_intercept=False, max_iter=5000),
     differentiation_method=ps.FiniteDifference()
 )
 

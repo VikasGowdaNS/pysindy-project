@@ -18,7 +18,7 @@ X = data[['x', 'y', 'z']].values  # states
 # Step 2: Define SINDy model with Lasso
 # -------------------------
 model = ps.SINDy(
-    feature_library=ps.PolynomialLibrary(degree=2),
+    feature_library=ps.PolynomialLibrary(degree=5),
     optimizer=Lasso(*+-)
 )
 
